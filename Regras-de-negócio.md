@@ -1,4 +1,4 @@
-## # Premissas:
+## Premissas:
 
 * O acesso é restrito a familiares através de login.
 * O sistema utiliza armazenamento local (localStorage) para persistência de dados.
