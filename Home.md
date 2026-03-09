@@ -1,140 +1,71 @@
-# 🛒 Sistema de Controle de Necessidades e Compras (Cuidado ao Idoso)
+🛒 Sistema de Controle de Necessidades e Compras (Cuidado ao Idoso)
+Projeto desenvolvido para a disciplina de Teste de Software. O sistema consiste em uma aplicação para que familiares gerenciem listas de compras de mercado e farmácia para um ente querido idoso, servindo como base para a aplicação de testes automatizados e manuais.
 
-Projeto desenvolvido para a disciplina de Teste de Software. O sistema consiste em uma aplicação básica (CRUD) para que familiares gerenciem listas de compras de mercado e farmácia para um ente querido idoso, servindo como base para a aplicação de testes automatizados e manuais.
+Execução do projeto (como rodar)
+Este repositório possui uma aplicação frontend em React + Vite e um backend em NestJS.
 
-## Execução do projeto (como rodar)
+1) Subir o Frontend (Terminal 1)
+Acesse a pasta do app: cd tela-compras
 
-Este repositório possui uma aplicação **frontend** em React + Vite dentro da pasta `tela-compras/`.
+Instale as dependências: npm install
 
-### Pré-requisitos
-- **Node.js** (recomendado: LTS)
-- **npm** (ou gerenciador compatível)
+Suba o servidor de desenvolvimento: npm run dev
 
-### Rodando em desenvolvimento
-- Acesse a pasta do app: `cd tela-compras`
-- Instale as dependências: `npm install`
-- Suba o servidor de desenvolvimento: `npm run dev`
+2) Subir o Backend (Terminal 2) - Novo
+Acesse a pasta da API: cd back_end/lista-compras-api
 
-> **Acesso ao Sistema (Credenciais de Teste):**
-> - **Usuário:** admin@familia.com
-> - **Senha:** 123456
+Instale as dependências: npm install
 
----
+Inicie o servidor: npm run start:dev
 
-## 1. Concepção e Escopo Atual
+O servidor rodará em: http://localhost:3000
 
-* **Objetivo Geral:** Desenvolver um software básico para auxiliar famílias no controle, registro e divisão de compras de itens de necessidade diária para idosos.
-* **Objetivos Específicos:**
-    * Centralizar a lista de itens faltantes.
-    * Evitar compras duplicadas por diferentes membros da família.
-    * Manter um histórico básico do que já foi adquirido.
-* **Escopo Reduzido:** Foco no MVP para a disciplina de Teste de Software (Login e CRUD de itens).
+1. Concepção e Escopo Atual
+Objetivo Geral: Desenvolver um software básico para auxiliar famílias no controle, registro e divisão de compras de itens de necessidade diária para idosos.
 
----
+Objetivos Específicos:
 
-## 2. Regras de Negócio (R&N)
+Centralizar a lista de itens faltantes.
 
-**Premissas:**
-* O acesso é restrito a familiares através de login.
-* O sistema utiliza armazenamento local (`localStorage`) para persistência de dados.
+Evitar compras duplicadas por diferentes membros da família.
 
-**Restrições:**
-* O nome de um item não pode ficar em branco ao ser cadastrado.
-* O sistema deve validar se e-mail e senha foram preenchidos no login.
-* O acesso é bloqueado para credenciais inválidas.
+Manter um histórico básico do que já foi adquirido.
 
----
+Escopo Reduzido: Foco no MVP para a disciplina de Teste de Software (Login e CRUD de itens).
 
-## 3. Histórias de Usuário (HdU)
+2. Regras de Negócio (R&N)
+Premissas:
 
-### HdU 01 - Login de Familiar
-* **Quem:** Familiar Colaborador
-* **O que:** Quero entrar no sistema com usuário e senha.
-* **Por que:** Para restringir o acesso e evitar que pessoas não autorizadas alterem a lista.
+O acesso é restrito a familiares através de login.
 
-### HdU 02 - Cadastro de Novo Item
-* **Quem:** Familiar Colaborador
-* **O que:** Quero adicionar um novo item de farmácia ou mercado na lista.
-* **Por que:** Para que os outros familiares saibam o que está faltando na casa do idoso.
+Persistência de Dados: O sistema utiliza um banco de dados relacional (SQLite) gerenciado via TypeORM no backend, garantindo que as informações sejam salvas permanentemente.
+Restrições:
 
-### HdU 03 - Atualização de Status
-* **Quem:** Familiar Responsável pelas Compras
-* **O que:** Quero marcar um item como "Comprado" ou "Arquivado".
-* **Por que:** Para evitar que outro familiar gaste dinheiro comprando o mesmo produto em duplicidade.
+O nome de um item não pode ficar em branco ao ser cadastrado.
 
----
+O sistema deve validar se e-mail e senha foram preenchidos no login.
 
-## 4. Requisitos e Critérios de Aceitação (BDD / Gherkin)
+O acesso é bloqueado para credenciais inválidas.
 
-### Teste da HdU 01: Validação de Login Vazio
-* **Dado que** estou na tela de login.
-* **Quando** eu tento clicar em "Entrar" sem preencher os campos.
-* **Então** o sistema deve bloquear o acesso e exibir um alerta.
+3. Histórias de Usuário (HdU)
+HdU 01 - Login de Familiar: Quero entrar no sistema com usuário e senha para restringir o acesso.
 
-### Teste da HdU 01: Login com Sucesso
-* **Dado que** estou na tela de login.
-* **Quando** eu informo o e-mail `admin@familia.com` e a senha `123456`.
-* **Então** o sistema deve me direcionar para a tela de Controle de Suprimentos.
+HdU 02 - Cadastro de Novo Item: Quero adicionar um novo item na lista para que outros familiares saibam o que falta.
 
-### Teste da HdU 02: Cadastro de novo item com campo vazio
-* **Dado que** estou na tela de cadastro de necessidades.
-* **Quando** eu clico no botão "Salvar" sem preencher o nome do produto.
-* **Então** o sistema deve exibir um alerta de preenchimento obrigatório e não deve salvar o registro.
+HdU 03 - Atualização de Status: Quero marcar um item como "Comprado" para evitar gastos em duplicidade.
 
----
+4. Requisitos e Critérios de Aceitação (BDD / Gherkin)
+(Mantidos os cenários de teste de Login e Cadastro de Itens conforme documentação inicial).
 
-## 5. Automação de Testes
+5. Automação de Testes
+Os cenários acima servem de base para a automação utilizando Selenium com Python, validando o fluxo de ponta a ponta (E2E).
 
-Os cenários acima servem de base para a automação utilizando **Selenium** com **Python**, validando o fluxo de ponta a ponta (E2E) desde o login até a manipulação da lista. Sempre que for subir uma nova alteração no código, os testes automatizados serão executados para garantir que as funcionalidades antigas continuam funcionando (teste de regressão).
+6. Atualizações Técnicas (Desenvolvimento do Banco)
+Banco de Dados: Implementação do SQLite (database.sqlite) integrado ao NestJS.
 
----
+ORM: Configuração do TypeORM para mapeamento das tabelas.
 
-## 6. Testes automatizados (BDD / Gherkin + Selenium)
+Entidades: Criação da entidade Usuario com campos de controle (ID, Nome, CPF, Senha, Perfil Admin, Limite de Gastos e Restrições Médicas).
 
-Os testes E2E foram implementados com:
-
-- `behave` (BDD) para executar os arquivos `.feature` (Gherkin)
-- `selenium` para automatizar o navegador
-
-Observação: como os cenários estão em português, cada arquivo `.feature` possui o cabeçalho:
-
-- `# language: pt`
-
-### Estrutura
-
-- `tests/requirements.txt`
-- `tests/features/login.feature`
-- `tests/features/itens.feature`
-- `tests/features/environment.py`
-- `tests/features/steps/ui_steps.py`
-
-### Como rodar (linha por linha)
-
-#### 1) Subir o frontend (terminal 1)
-
-1. Entrar na pasta do frontend:
-   - `cd tela-compras`
-2. Instalar dependências:
-   - `npm install`
-3. Subir o Vite:
-   - `npm run dev`
-
-Deixe esse terminal rodando.
-
-#### 2) Instalar dependências de teste (terminal 2)
-
-Na **raiz** do repositório (pasta `controle-compras-idoso`):
-
-- `pip install -r tests/requirements.txt`
-
-#### 3) Executar os testes
-
-Na **raiz** do repositório:
-
-- Rodar tudo:
-  - `behave tests/features`
-- Rodar só login:
-  - `behave tests/features/login.feature`
-- Rodar só itens:
-  - `behave tests/features/itens.feature`
+Segurança: Arquivo de banco local configurado no .gitignore para evitar conflitos no repositório.
 
