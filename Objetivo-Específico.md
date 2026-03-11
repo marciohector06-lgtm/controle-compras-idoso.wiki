@@ -1,4 +1,5 @@
-* Centralizar a lista de itens faltantes.
-* Evitar compras duplicadas por diferentes membros da família.
-* Manter um histórico básico do que já foi adquirido.
+* **Centralização da Informação:** Criar um ambiente único e de fácil acesso onde todos os familiares envolvidos no cuidado possam visualizar a lista de necessidades reais e atualizadas do idoso, eliminando a dependência de mensagens fragmentadas em aplicativos de chat.
+* **Gestão de Itens (CRUD Completo):** Fornecer funcionalidades claras para que os usuários possam cadastrar novos produtos faltantes, detalhar o item (ex: especificando se é de farmácia ou mercado), editar informações em caso de erro e remover itens que não são mais necessários.
+* **Prevenção de Desperdício e Duplicidade:** Implementar a alteração de status dos produtos (como "Pendente" e "Comprado"). Isso garante que, quando um familiar for ao mercado ou à farmácia, ele saiba exatamente o que já foi adquirido por outro parente, evitando gastos financeiros em dobro e acúmulo desnecessário de produtos.
+* **Manter um Histórico Básico do que já foi Adquirido (Rastreabilidade e Previsibilidade):** Em vez de simplesmente realizar a exclusão definitiva ( hard delete ) de um item assim que ele é comprado, o sistema deve permitir a alteração de seu status para "Comprado" ou "Arquivado", mantendo um registro de itens passados. No contexto do cuidado ao idoso, essa funcionalidade atende a necessidades críticas da família.
 * **Escopo Reduzido:** Foco no MVP para a disciplina de Teste de Software (Login e CRUD de itens).
