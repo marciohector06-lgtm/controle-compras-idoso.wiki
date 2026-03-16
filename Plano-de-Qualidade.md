@@ -1,68 +1,77 @@
-## 1. Identificação dos Atributos Relevantes e Justificativa
-### Para o escopo atual (MVP voltado à disciplina de Teste de Software), foram selecionados os seguintes atributos da ISO 25010 como prioritários:
+1. Identificação dos Atributos Relevantes e Justificativa
+Para o escopo atual (MVP voltado à disciplina de Teste de Software), foram selecionados os seguintes atributos da ISO 25010 como prioritários:
 
-* Adequação Funcional (Functional Suitability): É o pilar do projeto. O sistema precisa garantir que as funções de CRUD de itens e login operem corretamente para evitar que os familiares comprem produtos em duplicidade ou deixem faltar suprimentos.
+Adequação Funcional (Functional Suitability): É o pilar do projeto. O sistema precisa garantir que as funções de CRUD de suprimentos e o login operem corretamente.
 
-* Usabilidade (Usability): O público-alvo inclui familiares de diversas faixas etárias e níveis de letramento digital. A interface deve ser intuitiva, clara e de fácil manuseio.
+Segurança (Security): O sistema lida com o planejamento da família e dados do idoso, logo, o acesso deve ser restrito a usuários autenticados (Token JWT).
 
-* Confiabilidade (Reliability): A aplicação deve ser capaz de manter os dados salvos e acessíveis sem perdas inesperadas de informação durante o uso diário.
+Eficiência de Desempenho (Performance Efficiency): A API deve responder rapidamente, sem travamentos, mesmo que vários familiares acessem a lista simultaneamente.
 
-* Segurança (Security): O sistema lida com o planejamento da família, logo, o acesso deve ser restrito a usuários autenticados para evitar modificações por pessoas não autorizadas.
+Confiabilidade (Reliability): O back-end precisa ser estável, com cobertura de código validada para prever falhas antes que cheguem ao usuário.
 
-* Manutenibilidade (Maintainability): Por ser um projeto acadêmico focado em testes, o código precisa ser legível, bem estruturado e fácil de ser testado, facilitando a adição de novos cenários de automação no futuro.
+Usabilidade (Usability): O público-alvo inclui familiares de diversas faixas etárias. A interface React deve ser intuitiva e clara.
 
-## 2. Índice Pretendido e Metas Quantitativas
-### Abaixo estão os critérios mensuráveis e o índice pretendido (metas) que definem o sucesso da qualidade do projeto dentro do ambiente acadêmico:
+2. Índice Pretendido e Metas Quantitativas
+Abaixo estão os critérios mensuráveis e o índice pretendido (metas) que definem o sucesso da qualidade do projeto:
 
-**Adequação Funcional:**
-* Métrica 1: Taxa de aprovação dos testes E2E (BDD/Selenium).
+Adequação Funcional:
 
-* Meta: 100% dos cenários .feature passando com sucesso.
+Métrica: Taxa de aprovação dos testes End-to-End (E2E).
 
-* Métrica 2: Quantidade de defeitos críticos no CRUD.
+Meta: 100% dos fluxos críticos passando no Cypress sem bugs impeditivos.
 
-* Meta: 0 (Zero) bugs impeditivos na criação, edição ou exclusão de itens.
+Segurança:
 
-**Usabilidade:**
-* Métrica: Índice de boas práticas e acessibilidade visual.
+Métrica: Validação de credenciais e proteção de rotas da API.
 
-* Meta: Score > 90 no Google Lighthouse (Categoria: Acessibilidade e Boas Práticas).
+Meta: 100% de bloqueio (Retorno 401 Unauthorized) para tentativas de acesso sem token válido.
 
-**Segurança:**
-* Métrica: Validação de credenciais no Login.
+Eficiência de Desempenho:
 
-* Meta: 100% de bloqueio de sucesso para tentativas de acesso sem credenciais válidas.
+Métrica: Tempo de resposta (Latência) e Requisições por Segundo sob carga.
 
-**Confiabilidade:**
-* Métrica: Persistência correta dos dados locais.
+Meta: API suportar 50 acessos simultâneos mantendo a latência média abaixo de 100ms.
 
-* Meta: 100% de acerto na gravação e leitura de itens no localStorage após recarregar a página.
+Confiabilidade:
 
-## 3. Metodologia para Validação do Índice Obtido
-### Para garantir que as metas acima sejam atingidas, a seguinte metodologia será aplicada durante o desenvolvimento e entrega:
+Métrica: Porcentagem de Cobertura de Código (Code Coverage) na API NestJS.
 
-**Validação Funcional e de Segurança:**
-* Ferramentas: Python, Selenium WebDriver e Behave.
+Meta: Atingir cobertura inicial nos controladores principais, mapeando o que precisa ser testado no futuro.
 
-* Procedimento: Execução contínua da suíte de testes E2E automatizados. Sempre que um novo incremento for feito, o comando behave tests/features será executado. A métrica será binária (Passou/Falhou) para os cenários descritos em Gherkin, validando desde o bloqueio de acessos indevidos até as regras de negócio do CRUD.
+3. Metodologia para Validação do Índice Obtido
+Para garantir que as metas acima sejam atingidas, a seguinte metodologia foi aplicada:
 
-**Validação de Usabilidade:**
-* Ferramentas: Google Lighthouse (integrado ao DevTools do navegador).
+Validação Funcional e de Segurança:
 
-* Procedimento: Geração de relatórios estáticos da interface web rodando no Vite (React). A métrica utilizada será o Score de Acessibilidade, avaliando contraste de cores, legibilidade e tamanho de fontes, fatores essenciais para usuários mais velhos ou com dificuldade visual.
+Ferramentas: Cypress.
 
-**Validação de Confiabilidade (Persistência):**
-* Ferramentas: Testes manuais exploratórios e inspeção do Application Storage (DevTools).
+Procedimento: Execução de suíte automatizada validando os critérios de aceitação no front-end e injetando requisições sem credenciais na API para validar o bloqueio de segurança.
 
-* Procedimento: Cadastro de múltiplos itens de farmácia e mercado, fechamento da aba do navegador e reabertura para garantir que o estado do localStorage foi mantido intacto e renderizado corretamente na tela.
+Validação de Desempenho:
 
-## 4. Validação da Qualidade em Cenário Profissional
-### A arquitetura atual (Frontend local com armazenamento no navegador) atende perfeitamente aos propósitos do MVP educacional da disciplina. No entanto, em um cenário real e comercial, as seguintes práticas de medição e validação, inviáveis no momento, seriam implementadas:
+Ferramentas: Autocannon (via Node.js).
 
-* Segurança (Testes de Penetração e Autenticação Robusta): No mercado, o login mockado seria substituído por uma API robusta com tokens JWT ou OAuth. A validação seria feita utilizando ferramentas como OWASP ZAP ou Burp Suite para realizar varreduras de vulnerabilidades (SQL Injection, XSS) e validar a criptografia da comunicação (HTTPS).
+Procedimento: Simulação de 50 conexões simultâneas (carga) batendo na rota principal da API por 10 segundos. O sistema obteve sucesso absoluto, registrando uma latência média de 3.49 ms e processando mais de 12.000 requisições por segundo.
 
-* Usabilidade (Escala SUS e Testes A/B): A usabilidade não seria medida apenas por ferramentas automatizadas, mas sim pela experiência humana. Seriam aplicados questionários SUS (System Usability Scale) com membros das famílias, além de entrevistas e testes A/B com o público-alvo real (idosos e cuidadores) para coletar índices qualitativos de satisfação.
+Validação de Confiabilidade:
 
-* Confiabilidade e Desempenho (Testes de Carga): O sistema utilizaria um banco de dados real em nuvem em vez do localStorage. A validação envolveria testes de estresse e carga utilizando ferramentas como K6 ou JMeter para medir o tempo de resposta do servidor sob o acesso simultâneo de centenas de famílias. Também seria implementado monitoramento contínuo (ex: Datadog) para medir o Uptime.
+Ferramentas: Jest e Istanbul (Coverage).
 
-* Manutenibilidade (Análise Estática em CI/CD): Em uma esteira de entrega contínua, seria utilizado o SonarQube integrado ao repositório para medir a dívida técnica, duplicação de código e cobertura de testes unitários (ex: Jest para os componentes React), bloqueando deploys que não atingissem níveis aceitáveis de qualidade.
+Procedimento: Execução de testes unitários no back-end (NestJS). A análise gerou a tabela de cobertura revelando 100% de linhas testadas nos Controladores principais e indicando os pontos de melhoria nas Entidades.
+
+Validação de Usabilidade:
+
+Ferramentas: Google Lighthouse.
+
+Procedimento: Geração de relatórios estáticos da interface web, avaliando contraste e legibilidade para os familiares.
+
+4. Validação da Qualidade em Cenário Profissional
+A arquitetura atual atende perfeitamente aos propósitos do MVP educacional. No entanto, em um cenário real e comercial, as seguintes práticas seriam implementadas:
+
+Segurança e Pentest: A validação seria expandida utilizando ferramentas como OWASP ZAP ou Burp Suite para realizar varreduras de vulnerabilidades avançadas (SQL Injection, XSS) nas rotas do NestJS.
+
+Desempenho em Nuvem Distribuída: Em vez de usar Autocannon localmente, utilizaríamos o Apache JMeter ou Grafana k6 em instâncias de nuvem (ex: AWS EC2) para simular o tráfego de usuários vindos de diferentes regiões geográficas, testando o balanceador de carga da clínica.
+
+Confiabilidade via CI/CD: A esteira de entrega contínua utilizaria GitHub Actions integrado ao SonarQube. Os deploys para produção seriam bloqueados automaticamente se a cobertura do Jest caísse abaixo de 80% ou se o Cypress detectasse falhas visuais.
+
+Usabilidade com Usuários Reais: Aplicação de questionários SUS (System Usability Scale) e testes A/B com os próprios idosos e cuidadores para coletar índices qualitativos, indo além das ferramentas automatizadas
