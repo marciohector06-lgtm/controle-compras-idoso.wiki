@@ -1,4 +1,4 @@
-# Histórias de Usuário — Sistema de Controle de Necessidades e Compras para Cuidados ao Idoso
+
 
 ## 📋 Backlog de Histórias de Usuário
 
