@@ -28,8 +28,6 @@
 | Resposta deve conter o e-mail cadastrado | PASS |
 | Senha não deve aparecer na resposta | PASS |
 
-> _[Inserir screenshot do Postman]_
-
 ---
 
 ### CT02 — E-mail em formato inválido
@@ -45,8 +43,6 @@
 
 **Análise da falha:** O backend aceitou o cadastro com e-mail em formato inválido, retornando 201 em vez de 400. A validação de formato de e-mail está implementada apenas no frontend. O backend não possui o `ValidationPipe` global configurado no NestJS para aplicar o decorator `@IsEmail()` do DTO.
 
-> _[Inserir screenshot do Postman]_
-
 ---
 
 ### CT03 — E-mail já cadastrado
@@ -60,7 +56,7 @@
 | Status code deve ser 409 | PASS |
 | Mensagem deve indicar e-mail já cadastrado | PASS |
 
-> _[Inserir screenshot do Postman]_
+<img width="1919" height="1033" alt="foto_teste_us01" src="https://github.com/user-attachments/assets/dea9092e-d473-4942-b71d-1cf4b770f8f0" />
 
 ---
 
