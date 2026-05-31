@@ -1,4 +1,4 @@
-# TC-TD-02 — Cadastro de Categoria: Perfil e Nome
+# TC-TD-US04 — Cadastro de Categoria: Perfil e Nome
 
 **Técnica:** Tabela de Decisão | **Requisito:** R10, R12
 
