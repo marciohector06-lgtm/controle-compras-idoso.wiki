@@ -1,4 +1,4 @@
-# TC-BVA-01 — Cadastro de Usuário: Nome Completo
+# TC-BVA-US01 — Cadastro de Usuário: Nome Completo
 
 **Técnica:** Análise de Valor de Borda | **Requisito:** R02
 
