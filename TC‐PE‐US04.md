@@ -1,4 +1,4 @@
-# TC-PE-02 — Cadastro de Categoria: Campo Nome
+# TC-PE-US04 — Cadastro de Categoria: Campo Nome
 
 **Técnica:** Partição de Equivalência | **Requisito:** R12 | **Modo de falha:** F06
 
