@@ -1,10 +1,10 @@
-# TC-TD-01 — Login: Combinações de Campos
+# TC-TD-01 — Cadastro de Usuário: Múltiplas Condições
 
-**Técnica:** Tabela de Decisão | **Requisito:** R06, R07, R08
+**Técnica:** Tabela de Decisão | **Requisito:** R01, R02, R03, R05
 
 | Condição | CT01 | CT02 | CT03 | CT04 |
 |----------|------|------|------|------|
-| E-mail preenchido | S | N | S | S |
-| Senha preenchida | S | S | N | S |
-| Credenciais válidas | S | — | — | N |
-| **Resultado esperado** | Acesso ao painel | Campo obrigatório | Campo obrigatório | Credenciais inválidas |
+| Nome com sobrenome | S | N | S | S |
+| E-mail em formato válido | S | S | N | S |
+| E-mail disponível | S | S | S | N |
+| **Resultado esperado** | Cadastro realizado | Erro: nome inválido | Erro: e-mail inválido | Erro: e-mail já cadastrado |
