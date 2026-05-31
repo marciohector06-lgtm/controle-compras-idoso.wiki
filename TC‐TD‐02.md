@@ -1,9 +1,9 @@
-# TC-TD-02 — Exclusão de Conta: Condições
+# TC-TD-02 — Cadastro de Categoria: Perfil e Nome
 
-**Técnica:** Tabela de Decisão | **Requisito:** R13, R14 | **Modo de falha:** F09
+**Técnica:** Tabela de Decisão | **Requisito:** R10, R12
 
 | Condição | CT01 | CT02 | CT03 |
 |----------|------|------|------|
-| Senha de confirmação informada | S | N | S |
-| Senha correta | S | — | N |
-| **Resultado esperado** | Conta excluída | Campo obrigatório | Erro: senha incorreta |
+| Perfil ADMIN autenticado | S | N | S |
+| Nome da categoria preenchido | S | S | N |
+| **Resultado esperado** | Categoria cadastrada | 403 Proibido | 400 Campo obrigatório |
