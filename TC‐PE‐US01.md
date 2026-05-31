@@ -1,4 +1,4 @@
-# TC-PE-01 — Cadastro de Usuário: Campo E-mail
+# TC-PE-US01 — Cadastro de Usuário: Campo E-mail
 
 **Técnica:** Partição de Equivalência | **Requisito:** R03, R05
 
