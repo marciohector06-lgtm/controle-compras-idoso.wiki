@@ -25,7 +25,7 @@
 
 | Campo            | Detalhe                                                                                                                                                                                                 |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Responsável**  | Kevin Carvalho Iqbal                                                                                                                                                                                    |
+| **Responsável**  | Caio Queiroz Caetano                                                                                                                                                                                    |
 | **Módulo**       | Autenticação                                                                                                                                                                                            |
 | **Prioridade**   | Must Have                                                                                                                                                                                               |
 | **Estimativa**   | 5 pts                                                                                                                                                                                                   |
@@ -86,7 +86,7 @@
 
 | Campo            | Detalhe                                                                                                                                                         |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Responsável**  | Kevin Carvalho Iqbal                                                                                                                                            |
+| **Responsável**  | Caio Queiroz Caetano                                                                                                                                            |
 | **Módulo**       | Categorização                                                                                                                                                   |
 | **Prioridade**   | Must Have                                                                                                                                                       |
 | **Estimativa**   | 3 pts                                                                                                                                                           |
