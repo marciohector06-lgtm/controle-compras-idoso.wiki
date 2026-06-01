@@ -7,6 +7,7 @@
 ## Arquivo da coleção
 
 [US01-Cadastrar-Usuario.postman_collection.json](../blob/main/tests/postman/US01-Cadastrar-Usuario.postman_collection.json)
+<img width="1919" height="1033" alt="foto_teste_us01" src="https://github.com/user-attachments/assets/22484b06-a21a-468d-ab92-659f3da98fe7" />
 
 Importe o arquivo acima no Postman via **File → Import**.
 
