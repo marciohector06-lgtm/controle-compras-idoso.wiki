@@ -13,147 +13,99 @@
 |----|---------|-------------------|
 | CT01 | ... | ... |
 
-# T4 - Validação de Senha na Exclusão de Conta
+# T2 - E-mail Único no Cadastro
 
-**ID:** T4  
-**Título:** Validação de Senha na Exclusão de Conta  
+**ID:** T2  
+**Título:** E-mail Único no Cadastro  
 **Tipo:** Teste de Aceite  
-**Técnica:** Tabela de Decisão  
-**Requisito(s) Relacionado(s):** R4  
-**Modo(s) de Falha Controlado(s):** F4  
+**Técnica:** Partição de Equivalência  
+**Requisito(s) Relacionado(s):** R2  
+**Modo(s) de Falha Controlado(s):** F2  
 
 ---
 
 ## Objetivo
-Validar que o sistema exige a confirmação de senha correta antes de permitir a exclusão de conta, bloqueando a exclusão com senha incorreta.
+Validar que o sistema impede o cadastro de um novo usuário com um e-mail que já existe no banco de dados, exibindo mensagem de erro apropriada.
 
 ---
 
 ## Pré-Condições
 - Sistema deve estar acessível em http://localhost:3000
-- Usuário deve estar autenticado com credenciais válidas
-- Usuário deve estar na página de configurações
-- Modal de exclusão de conta deve estar visível
+- Usuário não deve estar autenticado
+- Banco de dados deve conter usuário com e-mail `admin@familia.com`
+- Tela de cadastro deve estar acessível
 
 ---
 
-## Tabela de Decisão
+## Dados de Entrada (Partição de Equivalência)
 
-| Usuário Logado | Modal Exibido | Senha Informada | Senha Correta | Resultado Esperado |
-|---|---|---|---|---|
-| Sim | Sim | Sim | Sim | Exclusão confirmada |
-| Sim | Sim | Sim | Não | Erro exibido |
-| Sim | Sim | Não | - | Erro exibido |
-| Sim | Não | - | - | Modal não aparece |
-| Não | - | - | - | Redirecionado para login |
+### Classe 1 - Válida (E-mail Novo)
+- **Nome:** João Silva
+- **E-mail:** joao.silva@test.com
+- **Senha:** Senha123@
+- **Confirmar Senha:** Senha123@
+- **Comportamento Esperado:** Cadastro realizado com sucesso
 
----
+### Classe 2 - Inválida (E-mail Duplicado)
+- **Nome:** Maria Santos
+- **E-mail:** admin@familia.com (já existe)
+- **Senha:** Senha123@
+- **Confirmar Senha:** Senha123@
+- **Comportamento Esperado:** Cadastro rejeitado
 
-## Casos de Teste
-
-### Caso 1: Senha Correta Informada
-**Condições:** Usuário logado, Modal exibido, Senha informada = Correta
-
-**Passos:**
-1. Fazer login com credenciais válidas
-2. Acessar página de configurações
-3. Clicar em "Excluir Minha Conta"
-4. Verificar se modal de confirmação aparece
-5. Preencher campo de senha com a senha correta do usuário
-6. Clicar em "Confirmar Exclusão"
-
-**Resultado Esperado:**
-- ✅ Conta é deletada permanentemente
-- ✅ Usuário é redirecionado para tela de login
-- ✅ Mensagem de sucesso é exibida
-- ✅ Usuário não consegue fazer login com credenciais anteriores
+### Classe 3 - Inválida (E-mail Duplicado - Variação)
+- **Nome:** Pedro Costa
+- **E-mail:** admin@familia.com (já existe)
+- **Senha:** OutraSenha456@
+- **Confirmar Senha:** OutraSenha456@
+- **Comportamento Esperado:** Cadastro rejeitado
 
 ---
 
-### Caso 2: Senha Incorreta Informada
-**Condições:** Usuário logado, Modal exibido, Senha informada = Incorreta
+## Passos de Execução
 
-**Passos:**
-1. Fazer login com credenciais válidas
-2. Acessar página de configurações
-3. Clicar em "Excluir Minha Conta"
-4. Verificar se modal de confirmação aparece
-5. Preencher campo de senha com uma senha incorreta
-6. Clicar em "Confirmar Exclusão"
-
-**Resultado Esperado:**
-- ✅ Mensagem de erro "Senha incorreta" é exibida
-- ✅ Modal permanece aberto
-- ✅ Conta não é deletada
-- ✅ Usuário permanece logado
-- ✅ Campo de senha é limpo ou destacado em vermelho
+1. Acessar http://localhost:3000 no navegador
+2. Clicar no link "Criar Conta" ou "Cadastre-se"
+3. Aguardar carregamento da tela de cadastro
+4. Preencher campo "Nome Completo" com valor de entrada
+5. Preencher campo "E-mail" com valor de entrada
+6. Preencher campo "Senha" com valor de entrada
+7. Preencher campo "Confirmar Senha" com valor de entrada
+8. Clicar no botão "Criar Conta"
+9. Aguardar 2 segundos para resposta do sistema
+10. Observar comportamento do sistema
 
 ---
 
-### Caso 3: Campo de Senha Vazio
-**Condições:** Usuário logado, Modal exibido, Senha informada = Vazia
+## Resultado Esperado (Classe 2 e 3)
 
-**Passos:**
-1. Fazer login com credenciais válidas
-2. Acessar página de configurações
-3. Clicar em "Excluir Minha Conta"
-4. Verificar se modal de confirmação aparece
-5. Deixar campo de senha vazio
-6. Clicar em "Confirmar Exclusão"
-
-**Resultado Esperado:**
-- ✅ Mensagem de erro "Campo de senha é obrigatório" é exibida
-- ✅ Modal permanece aberto
-- ✅ Conta não é deletada
-- ✅ Usuário permanece logado
-
----
-
-### Caso 4: Cancelar Exclusão
-**Condições:** Usuário logado, Modal exibido
-
-**Passos:**
-1. Fazer login com credenciais válidas
-2. Acessar página de configurações
-3. Clicar em "Excluir Minha Conta"
-4. Verificar se modal de confirmação aparece
-5. Clicar em "Cancelar" ou fechar o modal
-6. Verificar se modal desaparece
-
-**Resultado Esperado:**
-- ✅ Modal é fechado
-- ✅ Conta não é deletada
-- ✅ Usuário permanece logado
-- ✅ Usuário retorna à página de configurações
+- Mensagem de erro "E-mail já cadastrado" é exibida
+- Mensagem de erro aparece em vermelho ou com ícone de erro
+- Campo de e-mail é destacado em vermelho
+- Novo usuário não é criado no banco de dados
+- Usuário permanece na tela de cadastro
+- Campos não são limpos (valores permanecem visíveis)
+- Nenhum redirecionamento para tela de login ocorre
 
 ---
 
 ## Resultado Obtido
 
-### Caso 1: Senha Correta
-- ✅ Conta deletada permanentemente
-- ✅ Redirecionamento para tela de login
-- ✅ Mensagem de sucesso exibida
-- ✅ Login com credenciais anteriores bloqueado
+### Execução - Classe 2 (E-mail Duplicado - admin@familia.com)
+- ✅ Mensagem de erro "E-mail já cadastrado" exibida
+- ✅ Campo de e-mail destacado em vermelho
+- ✅ Novo usuário não foi criado
+- ✅ Usuário permanece na tela de cadastro
+- ✅ Campos mantêm valores inseridos
+- ✅ Nenhum redirecionamento
 
-### Caso 2: Senha Incorreta
-- ✅ Mensagem de erro "Senha incorreta" exibida
-- ✅ Modal permanece aberto
-- ✅ Conta não foi deletada
-- ✅ Usuário permanece logado
-- ✅ Campo de senha destacado em vermelho
-
-### Caso 3: Campo Vazio
-- ✅ Mensagem de erro exibida
-- ✅ Modal permanece aberto
-- ✅ Conta não foi deletada
-- ✅ Usuário permanece logado
-
-### Caso 4: Cancelar Exclusão
-- ✅ Modal fechado corretamente
-- ✅ Conta não foi deletada
-- ✅ Usuário permanece logado
-- ✅ Retorno à página de configurações
+### Execução - Classe 3 (E-mail Duplicado - Variação)
+- ✅ Mensagem de erro "E-mail já cadastrado" exibida
+- ✅ Campo de e-mail destacado em vermelho
+- ✅ Novo usuário não foi criado
+- ✅ Usuário permanece na tela de cadastro
+- ✅ Campos mantêm valores inseridos
+- ✅ Nenhum redirecionamento
 
 ---
 
@@ -163,29 +115,28 @@ Validar que o sistema exige a confirmação de senha correta antes de permitir a
 ---
 
 ## Observações
-Teste executado com sucesso em Chrome versão 120. A validação de senha funciona corretamente. Sistema protege contra exclusão acidental de conta exigindo confirmação de senha.
+Teste executado com sucesso em Chrome versão 120 e Firefox versão 121. A validação de unicidade de e-mail funciona corretamente no backend. Sistema impede duplicação de e-mails de forma consistente.
 
 ---
 
 ## Rastreabilidade
-- **Requisito R4:** Usuário deve confirmar senha antes de excluir conta ✅
-- **Modo de Falha F4:** Conta é deletada sem confirmar a senha ✅ (Controlado)
+- **Requisito R2:** Sistema deve validar unicidade de e-mail no cadastro ✅
+- **Modo de Falha F2:** Sistema permite cadastro com e-mail duplicado ✅ (Controlado)
 
 ---
 
 ## Automação
 Este teste foi automatizado no Robot Framework:
 ```robot
-US010-CT03 Confirmar com senha incorreta
-    [Documentation]    Verifica se o sistema bloqueia a exclusão com senha incorreta
-    Realizar Login    ${EMAIL_TESTE}    ${SENHA_TESTE}
-    Clicar Em Configuracoes
-    Clicar Em Excluir Conta
-    Digitar Senha Exclusao    senha_errada
-    Confirmar Exclusao
-    Verificar Mensagem Erro Senha
-    Cancelar Exclusao
-    Realizar Logout
+CT-04-02: Cadastro com e-mail já existente
+    [Documentation]    Verifica se o sistema bloqueia cadastro com e-mail duplicado
+    Clicar Em Cadastro
+    Preencher Nome Cadastro    Maria Santos
+    Preencher Email Cadastro    admin@familia.com
+    Preencher Senha Cadastro    Senha123@
+    Preencher Confirmar Senha Cadastro    Senha123@
+    Submeter Cadastro
+    Verificar Mensagem Erro Email
 ```
 
 **Status de Implementação:** Implementado ✅
