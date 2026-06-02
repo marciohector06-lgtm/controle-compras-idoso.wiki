@@ -1,27 +1,5 @@
 # Modelo de Caso de Teste
 
-| Campo | Descrição |
-|-------|-----------|
-| **ID** | Identificador único (ex: TC-PE-01) |
-| **Técnica** | Partição de equivalência / Valor de borda / Tabela de decisão |
-| **Requisito / Modo de falha** | R## ou F## |
-| **Pré-condições** | Estado necessário antes do teste |
-
-## Casos derivados
-
-| CT | Entrada | Resultado esperado |
-|----|---------|-------------------|
-| CT01 | ... | ... |
-
-# T2 - E-mail Único no Cadastro
-
-**ID:** T2  
-**Título:** E-mail Único no Cadastro  
-**Tipo:** Teste de Aceite  
-**Técnica:** Partição de Equivalência  
-**Requisito(s) Relacionado(s):** R2  
-**Modo(s) de Falha Controlado(s):** F2  
-
 # Modelagem - Teste 1: User Registration (POST /usuario)
 
 ## Técnica: Partição de Equivalência (PE)
@@ -44,6 +22,29 @@
 
 **Taxa de Sucesso:** 75% (3/4)
 
+
+
+| Campo | Descrição |
+|-------|-----------|
+| **ID** | Identificador único (ex: TC-PE-01) |
+| **Técnica** | Partição de equivalência / Valor de borda / Tabela de decisão |
+| **Requisito / Modo de falha** | R## ou F## |
+| **Pré-condições** | Estado necessário antes do teste |
+
+## Casos derivados
+
+| CT | Entrada | Resultado esperado |
+|----|---------|-------------------|
+| CT01 | ... | ... |
+
+# T2 - E-mail Único no Cadastro
+
+**ID:** T2  
+**Título:** E-mail Único no Cadastro  
+**Tipo:** Teste de Aceite  
+**Técnica:** Partição de Equivalência  
+**Requisito(s) Relacionado(s):** R2  
+**Modo(s) de Falha Controlado(s):** F2  
 
 
 
