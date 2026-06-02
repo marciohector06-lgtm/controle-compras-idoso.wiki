@@ -17,3 +17,21 @@
   "email": "joao.silva@email.com",
   "senha": "Senha123@"
 }
+
+# Endpoint: POST /login
+
+## Informações
+
+| Item | Valor |
+|------|-------|
+| Método | POST |
+| URL | http://localhost:3000/login |
+| Content-Type | application/json |
+
+## Requisição
+
+```json
+{
+  "email": "admin@familia.com",
+  "senha": "123456"
+}
