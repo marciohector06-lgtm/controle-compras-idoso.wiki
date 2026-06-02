@@ -18,6 +18,16 @@
   "senha": "Senha123@"
 }
 
+
+
+-----------------------------
+
+{
+  "nome": "João Silva",
+  "email": "joao.silva@email.com",
+  "senha": "Senha123@"
+}
+
 # Endpoint: POST /login
 
 ## Informações
