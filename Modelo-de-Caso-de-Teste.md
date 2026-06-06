@@ -390,90 +390,7 @@ Validar que o sistema permite ao usuário excluir sua conta e todos os seus dado
 
 ---
 
-## 9. Fluxo de Execução
-
-```
-┌─────────────────────────────────────────────────────────┐
-│ TC10.1: Criar Usuário de Teste                          │
-│ ✅ Usuário criado com sucesso                           │
-└────────────────────┬────────────────────────────────────┘
-                     │
-                     ▼
-┌─────────────────────────────────────────────────────────┐
-│ TC10.2: Aviso de Irreversibilidade                      │
-│ ✅ Modal exibido com aviso claro                        │
-└────────────────────┬────────────────────────────────────┘
-                     │
-        ┌────────────┴────────────┐
-        │                         │
-        ▼                         ▼
-┌──────────────────┐    ┌──────────────────┐
-│ TC10.3:          │    │ TC10.4:          │
-│ Senha Incorreta  │    │ Cancelar Exclusão│
-│ ❌ Bloqueado     │    │ ✅ Conta Mantida │
-└──────────────────┘    └──────────────────┘
-        │
-        ▼
-┌─────────────────────────────────────────────────────────┐
-│ TC10.5: Excluir com Senha Correta                       │
-│ ✅ Conta excluída, redirecionado para login             │
-└────────────────────┬────────────────────────────────────┘
-                     │
-                     ▼
-┌─────────────────────────────────────────────────────────┐
-│ TC10.6: Validar Exclusão Permanente                     │
-│ ✅ Login rejeitado, exclusão confirmada                 │
-└─────────────────────────────────────────────────────────┘
-```
-
----
-
-## 10. Dados de Teste
-
-### Usuário de Teste
-```json
-{
-  "nome": "João Silva Teste",
-  "email": "joao.silva.teste@email.com",
-  "senha": "Senha123@"
-}
-```
-
-### Senhas para Teste
-```
-Senha Correta: Senha123@
-Senha Incorreta: SenhaErrada123
-Senha Vazia: (campo vazio)
-```
-
----
-
-## 11. Critérios de Aceitação
-
-✅ Sistema exibe aviso claro sobre irreversibilidade  
-✅ Sistema solicita confirmação com senha  
-✅ Sistema valida senha antes de excluir  
-✅ Sistema remove conta completamente  
-✅ Sistema remove dados associados  
-✅ Sistema redireciona para login após exclusão  
-✅ Sistema rejeita login com credenciais excluídas  
-✅ Usuário pode cancelar exclusão a qualquer momento  
-
----
-
-## 12. Riscos e Mitigações
-
-| Risco | Impacto | Mitigação |
-|-------|---------|-----------|
-| Exclusão acidental | Crítico | Aviso claro + confirmação com senha |
-| Dados não removidos | Crítico | Teste de banco de dados |
-| Usuário consegue login | Crítico | Teste de login pós-exclusão |
-| Modal não fecha | Médio | Teste de UI |
-| Timeout na exclusão | Médio | Aguardar 5 segundos |
-
----
-
-## 13. Ambiente de Teste
+## 9. Ambiente de Teste
 
 | Componente | Especificação |
 |-----------|---------------|
@@ -485,15 +402,268 @@ Senha Vazia: (campo vazio)
 
 ---
 
-## 14. Conclusão
-
-A modelagem de teste para US10 cobre todos os cenários críticos de exclusão de conta, utilizando técnicas de Partição de Equivalência e Análise de Valores Limites. Os testes garantem que a exclusão é permanente, segura e irreversível, protegendo tanto o usuário quanto o sistema.
-
-**Status:** ✅ Modelagem Completa e Pronta para Automação
-
----
-
 **Preparado por:** Kevin  
 **Data:** 01/06/2026  
 **Versão:** 1.0
 
+---
+
+# Modelagem de Teste - US01: Cadastrar Conta de Usuário
+
+## 1. Identificação
+
+| Atributo | Valor |
+|----------|-------|
+| **User Story** | US01 |
+| **Título** | Cadastrar Conta de Usuário |
+| **Descrição** | Como familiar cuidador, quero cadastrar minha conta informando nome completo, e-mail e senha |
+| **Técnica de Teste** | Tabela de Decisão (TD) |
+| **Tipo de Teste** | Teste de Interface de Usuário (UI) |
+| **Ferramenta** | Robot Framework + Selenium |
+
+---
+
+## 2. Objetivo
+
+Validar que o sistema permite o cadastro de novos usuários somente quando todas as condições obrigatórias são atendidas, bloqueando o cadastro e exibindo mensagens de erro adequadas em caso de dados inválidos.
+
+---
+
+## 3. Requisitos Relacionados
+
+| ID | Descrição |
+|----|-----------|
+| R01 | Sistema deve registrar conta com dados válidos |
+| R02 | Sistema deve exigir nome e sobrenome |
+| R03 | Sistema deve validar formato de e-mail |
+| R05 | Sistema deve rejeitar e-mail já cadastrado |
+
+---
+
+## 4. Tabela de Decisão
+
+| Condição | CT01 | CT02 | CT03 | CT04 |
+|----------|------|------|------|------|
+| Nome com sobrenome informado | S | N | S | S |
+| E-mail em formato válido | S | S | N | S |
+| E-mail disponível (não duplicado) | S | S | S | N |
+| **Resultado esperado** | Cadastro realizado | "Informe nome e sobrenome" | "E-mail inválido" | "E-mail já cadastrado" |
+
+---
+
+## 5. Casos de Teste
+
+### CT01 — Cadastro realizado com sucesso
+
+| Campo | Valor |
+|-------|-------|
+| Nome | Caio Queiroz Caetano |
+| E-mail | caio.queiroz@example.com |
+| Senha | Abc123! |
+| Confirmar Senha | Abc123! |
+
+**Resultado esperado:** Mensagem "Cadastro realizado com sucesso" e redirecionamento para login.  
+**Resultado obtido:** ✅ Aprovado
+
+---
+
+### CT02 — Nome sem sobrenome
+
+| Campo | Valor |
+|-------|-------|
+| Nome | Caio |
+| E-mail | caio.queiroz@example.com |
+| Senha | Abc123! |
+| Confirmar Senha | Abc123! |
+
+**Resultado esperado:** "Informe nome e sobrenome"  
+**Resultado obtido:** ✅ Aprovado
+
+---
+
+### CT03 — E-mail inválido
+
+| Campo | Valor |
+|-------|-------|
+| Nome | Caio Queiroz Caetano |
+| E-mail | caio.queiroz@invalid |
+| Senha | Abc123! |
+| Confirmar Senha | Abc123! |
+
+**Resultado esperado:** "E-mail inválido"  
+**Resultado obtido:** ✅ Aprovado
+
+---
+
+### CT04 — E-mail já cadastrado
+
+**Pré-condição:** CT01 deve ter sido executado para que o e-mail já exista.
+
+| Campo | Valor |
+|-------|-------|
+| Nome | Maria Silva |
+| E-mail | caio.queiroz@example.com |
+| Senha | Abc123! |
+| Confirmar Senha | Abc123! |
+
+**Resultado esperado:** "E-mail já cadastrado"  
+**Resultado obtido:** ✅ Aprovado
+
+---
+
+## 6. Automação
+
+Script Robot Framework: [tests/robot/us01/us01_cadastrar_usuario.robot](../blob/main/tests/robot/us01/us01_cadastrar_usuario.robot)
+
+```robot
+CT-01-01 Cadastro realizado com sucesso
+    Clicar em Cadastro
+    Preencher Nome Cadastro    Caio Queiroz Caetano
+    Preencher Email Cadastro    caio.queiroz@example.com
+    Preencher Senha Cadastro    Abc123!
+    Preencher Confirmar Senha Cadastro    Abc123!
+    Submeter Cadastro
+    Verificar Mensagem Sucesso Cadastro    Cadastro realizado com sucesso
+    Verificar Redirecionamento Login
+```
+
+**Status de Implementação:** Implementado ✅  
+**Resultado da execução:** 5/5 testes aprovados
+
+---
+
+## 7. Rastreabilidade
+
+| Caso de Teste | Requisito | Modo de Falha | Status |
+|--------------|-----------|---------------|--------|
+| CT01 | R01 | — | ✅ Aprovado |
+| CT02 | R02 | F03 | ✅ Aprovado |
+| CT03 | R03 | — | ✅ Aprovado |
+| CT04 | R05 | F01 | ✅ Aprovado |
+
+---
+
+**Preparado por:** Caio  
+**Data:** 01/06/2026  
+**Versão:** 1.0
+
+---
+
+# Modelagem de Teste - US04: Cadastrar Categoria de Item
+
+## 1. Identificação
+
+| Atributo | Valor |
+|----------|-------|
+| **User Story** | US04 |
+| **Título** | Cadastrar Categoria de Item |
+| **Descrição** | Como usuário autenticado (ADMIN), quero cadastrar categorias de itens para organizar os produtos da lista de compras |
+| **Técnica de Teste** | Partição de Equivalência (PE) |
+| **Tipo de Teste** | Teste de Interface de Usuário (UI) |
+| **Ferramenta** | Robot Framework + Selenium |
+
+---
+
+## 2. Objetivo
+
+Validar que o sistema permite ao administrador cadastrar novas categorias com nome válido, impedindo o cadastro com nome vazio ou duplicado e exibindo mensagens de erro adequadas.
+
+---
+
+## 3. Requisitos Relacionados
+
+| ID | Descrição |
+|----|-----------|
+| R10 | Sistema deve registrar categoria com nome válido |
+| R11 | Sistema deve rejeitar categoria com nome duplicado |
+| R12 | Sistema deve exigir preenchimento do nome da categoria |
+
+---
+
+## 4. Pré-Condições
+
+- Usuário autenticado com perfil **ADMIN**
+- Sistema acessível em `http://localhost:5173`
+- Painel de administração acessível
+
+---
+
+## 5. Partições de Equivalência — Campo Nome
+
+| Índice | Partição | Descrição | Resultado Esperado |
+|--------|----------|-----------|-------------------|
+| P1 | Nome vazio | Campo nome não preenchido | "O nome da categoria é obrigatório" |
+| P2 | Nome duplicado | Nome igual a categoria já existente | "Esta categoria já existe" |
+| P3 | Nome válido | Nome preenchido e único | Categoria cadastrada com sucesso |
+
+---
+
+## 6. Casos de Teste
+
+### CT01 — Categoria cadastrada com sucesso (P3)
+
+| Campo | Valor |
+|-------|-------|
+| Nome | Categoria Teste US04 |
+
+**Resultado esperado:** Categoria aparece na lista de categorias cadastradas.  
+**Resultado obtido:** ✅ Aprovado
+
+---
+
+### CT02 — Campo nome vazio (P1)
+
+| Campo | Valor |
+|-------|-------|
+| Nome | (vazio) |
+
+**Resultado esperado:** "O nome da categoria é obrigatório"  
+**Resultado obtido:** ✅ Aprovado
+
+---
+
+### CT03 — Categoria duplicada (P2)
+
+**Pré-condição:** Categoria "Medicamento" já existe no sistema (criada pelo seeder).
+
+| Campo | Valor |
+|-------|-------|
+| Nome | Medicamento |
+
+**Resultado esperado:** "Esta categoria já existe"  
+**Resultado obtido:** ✅ Aprovado
+
+---
+
+## 7. Automação
+
+Script Robot Framework: [tests/robot/us04/us04_cadastrar_categoria.robot](../blob/main/tests/robot/us04/us04_cadastrar_categoria.robot)
+
+```robot
+CT-04-01 Categoria cadastrada com sucesso
+    Ir Para Gerenciar Categorias
+    Preencher Nome Categoria    Categoria Teste US04
+    Clicar Em Adicionar Categoria
+    Verificar Categoria Na Lista    Categoria Teste US04
+    Excluir Categoria Por Nome    Categoria Teste US04
+    Voltar Para Painel Admin
+```
+
+**Status de Implementação:** Implementado ✅  
+**Resultado da execução:** 3/3 testes aprovados
+
+---
+
+## 8. Rastreabilidade
+
+| Caso de Teste | Requisito | Modo de Falha | Status |
+|--------------|-----------|---------------|--------|
+| CT01 | R10 | — | ✅ Aprovado |
+| CT02 | R12 | F04 | ✅ Aprovado |
+| CT03 | R11 | F05 | ✅ Aprovado |
+
+---
+
+**Preparado por:** Caio  
+**Data:** 01/06/2026  
+**Versão:** 1.0
