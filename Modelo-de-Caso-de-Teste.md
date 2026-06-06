@@ -543,9 +543,7 @@ CT-01-01 Cadastro realizado com sucesso
 
 ---
 
-**Preparado por:** Caio  
-**Data:** 01/06/2026  
-**Versão:** 1.0
+Autor: Caio Queiroz
 
 ---
 
@@ -664,6 +662,4 @@ CT-04-01 Categoria cadastrada com sucesso
 
 ---
 
-**Preparado por:** Caio  
-**Data:** 01/06/2026  
-**Versão:** 1.0
+Autor: Caio Queiroz
