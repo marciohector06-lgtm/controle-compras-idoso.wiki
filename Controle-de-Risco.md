@@ -1,4 +1,4 @@
-# Controle de Risco
+﻿# Controle de Risco
 
 ## TF01 — Verificar rejeição de e-mail duplicado
 **Modo de falha:** F01
@@ -18,9 +18,9 @@ Enviar `POST /usuario` com `"nome": "Caio"` (sem sobrenome). Verificar se o back
 ## TF04 — Verificar rejeição de categoria com nome vazio
 **Modo de falha:** F04
 
-Enviar `POST /categorias` com `"nome": ""` e token ADMIN. Verificar resposta HTTP 400 com mensagem "É necessário informar o nome da categoria".
+Enviar `POST /categorias` com `"nome": ""` e token ADMIN. O backend retorna HTTP **201** (aceita a requisição), pois o `ValidationPipe` não está configurado globalmente no NestJS. A rejeição do campo vazio existe **apenas no frontend**. O modo de falha está ativo quando a rota é acessada diretamente via API, sem passar pelo frontend.
 
 ## TF05 — Verificar rejeição de categoria duplicada
 **Modo de falha:** F05
 
-Cadastrar categoria "Medicamentos". Tentar cadastrar novamente com o mesmo nome. Verificar que o sistema rejeita a segunda criação.
+Cadastrar categoria "Medicamentos" via `POST /categorias`. Enviar a mesma requisição novamente. O backend retorna HTTP **201** nas duas tentativas, pois não há constraint de unicidade na tabela `categoria` no banco de dados. A verificação de duplicidade existe **apenas no frontend**. O modo de falha está ativo quando acessado diretamente via API.
