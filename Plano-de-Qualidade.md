@@ -61,9 +61,11 @@
 
 ### Validação de Usabilidade:
 
-* **Ferramentas:** Google Lighthouse.
+* **Ferramentas:** Pontuação Lighthouse.
 
 * **Procedimento:** Geração de relatórios estáticos da interface web, avaliando contraste e legibilidade para os familiares.
+
+* **Meta:** ≥ 90/100
 
 ## 4. Validação da Qualidade em Cenário Profissional
 ### A arquitetura atual atende perfeitamente aos propósitos do MVP educacional. No entanto, em um cenário real e comercial, as seguintes práticas seriam implementadas:
