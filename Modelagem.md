@@ -1,13 +1,13 @@
 # Modelagem de Casos de Teste
 
 ## Partição de Equivalência
-- [TC-PE-01 — Cadastro de Usuário: Campo E-mail](https://github.com/marciohector06-lgtm/controle-compras-idoso/wiki/TC‐PE‐01)
-- [TC-PE-02 — Cadastro de Categoria: Campo Nome](https://github.com/marciohector06-lgtm/controle-compras-idoso/wiki/TC‐PE‐02)
+- [TC-PE-US01 — Cadastro de Usuário: Campo E-mail](https://github.com/marciohector06-lgtm/controle-compras-idoso/wiki/TC%E2%80%90PE%E2%80%90US01)
+- [TC-PE-US04 — Cadastro de Categoria: Campo Nome](https://github.com/marciohector06-lgtm/controle-compras-idoso/wiki/TC%E2%80%90PE%E2%80%90US04)
 
 ## Análise de Valor de Borda
-- [TC-BVA-01 — Cadastro de Usuário: Nome Completo](https://github.com/marciohector06-lgtm/controle-compras-idoso/wiki/TC‐BVA‐01)
-- [TC-BVA-02 — Cadastro de Usuário: Comprimento de Senha](https://github.com/marciohector06-lgtm/controle-compras-idoso/wiki/TC‐BVA‐02)
+- [TC-BVA-US01 — Cadastro de Usuário: Nome Completo](https://github.com/marciohector06-lgtm/controle-compras-idoso/wiki/TC%E2%80%90BVA%E2%80%90US01)
+- [TC-BVA-02 — Cadastro de Usuário: Comprimento de Senha](https://github.com/marciohector06-lgtm/controle-compras-idoso/wiki/TC%E2%80%90BVA%E2%80%9002)
 
 ## Tabela de Decisão
-- [TC-TD-01 — Login: Combinações de Campos](https://github.com/marciohector06-lgtm/controle-compras-idoso/wiki/TC‐TD‐01)
-- [TC-TD-02 — Exclusão de Conta: Condições](https://github.com/marciohector06-lgtm/controle-compras-idoso/wiki/TC‐TD‐02)
+- [TC-TD-US01 — Cadastro de Usuário: Múltiplas Condições](https://github.com/marciohector06-lgtm/controle-compras-idoso/wiki/TC%E2%80%90TD%E2%80%90US01)
+- [TC-TD-US04 — Cadastro de Categoria: Perfil e Nome](https://github.com/marciohector06-lgtm/controle-compras-idoso/wiki/TC%E2%80%90TD%E2%80%90US04)

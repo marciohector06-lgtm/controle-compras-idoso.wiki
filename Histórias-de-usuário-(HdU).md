@@ -1,3 +1,26 @@
+# Histórias de Usuário
+
+## Persona
+
+### Maria Oliveira — Familiar Cuidadora
+
+| Atributo | Detalhe |
+|----------|---------|
+| **Idade** | 45 anos |
+| **Ocupação** | Professora, filha cuidadora |
+| **Situação** | Cuida do pai idoso (78 anos) que mora sozinho |
+| **Rotina** | Divide a responsabilidade das compras com 2 irmãos |
+| **Objetivos** | Saber o que está faltando na casa do pai sem precisar ligar para todos os irmãos |
+| **Frustrações** | Compras duplicadas por falta de comunicação; não saber quem já comprou o quê |
+| **Tecnologia** | Usa smartphone diariamente; acessa aplicativos de mensagens e compras online |
+
+### HU vinculada à persona
+
+> Como **Maria (familiar cuidadora)**, quero **cadastrar minha conta informando nome completo, e-mail e senha**, para que eu possa **acessar a plataforma e gerenciar as necessidades do meu pai com segurança**.
+> — US-001
+
+---
+
 
 
 ## 📋 Backlog de Histórias de Usuário
