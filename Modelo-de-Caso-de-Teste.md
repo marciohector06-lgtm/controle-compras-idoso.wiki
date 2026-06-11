@@ -140,11 +140,6 @@ Validar que o sistema impede o cadastro de um novo usuário com um e-mail que j�
 
 ---
 
-## Observações
-Teste executado com sucesso em Chrome versão 120 e Firefox versão 121. A validação de unicidade de e-mail funciona corretamente no backend. Sistema impede duplicação de e-mails de forma consistente.
-
----
-
 ## Rastreabilidade
 - **Requisito R2:** Sistema deve validar unicidade de e-mail no cadastro ✅
 - **Modo de Falha F2:** Sistema permite cadastro com e-mail duplicado ✅ (Controlado)
