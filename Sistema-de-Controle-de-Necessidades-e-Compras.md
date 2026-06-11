@@ -1,4 +1,4 @@
-# 🛒 Sistema de Controle de Necessidades e Compras (Cuidado ao Idoso)
+# Sistema de Controle de Necessidades e Compras (Cuidado ao Idoso)
 
 Projeto desenvolvido para a disciplina de Teste de Software. O sistema consiste em uma aplicação básica (CRUD) para que familiares gerenciem listas de compras de mercado e farmácia para um ente querido idoso, servindo como base para a aplicação de testes automatizados e manuais.
 
