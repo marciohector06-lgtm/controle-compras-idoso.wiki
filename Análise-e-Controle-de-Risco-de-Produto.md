@@ -24,31 +24,26 @@ Esta página apresenta a análise FMEA (Failure Mode and Effects Analysis) do si
 | F14 | Gerar relatórios | Sistema calcula total incorretamente | Informações financeiras incorretas | Erro de agregação | 8 | 2 | 5 | 80 | TF14 |
 | F15 | Encerrar sessão | Token continua válido após logout | Possibilidade de acesso indevido | Invalidação de sessão não implementada | 8 | 3 | 4 | 96 | TF15 |
 
-## Matriz FMEA — Severidade × Ocorrência
+## Matriz de Priorização dos Riscos
 
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h2>Matriz FMEA — Severidade × Ocorrência</h2>
-Modo de Falha | Severidade | Ocorrência | Nível de Risco
--- | -- | -- | --
-F01 | 7 | 3 | Médio
-F02 | 9 | 2 | Alto
-F03 | 3 | 4 | Baixo
-F04 | 3 | 4 | Baixo
-F05 | 4 | 3 | Baixo
-F06 | 10 | 2 | Alto
-F07 | 9 | 3 | Alto
-F08 | 6 | 4 | Médio
-F09 | 4 | 4 | Médio
-F10 | 8 | 3 | Alto
-F11 | 7 | 3 | Médio
-F12 | 7 | 3 | Médio
-F13 | 3 | 4 | Baixo
-F14 | 8 | 2 | Alto
-F15 | 8 | 3 | Alto
+| ID | Severidade | Ocorrência | Classificação |
+|---|---:|---:|---|
+| F01 | 7 | 3 | Médio |
+| F02 | 9 | 2 | Alto |
+| F03 | 3 | 4 | Baixo |
+| F04 | 3 | 4 | Baixo |
+| F05 | 4 | 3 | Baixo |
+| F06 | 10 | 2 | Alto |
+| F07 | 9 | 3 | Alto |
+| F08 | 6 | 4 | Médio |
+| F09 | 4 | 4 | Médio |
+| F10 | 8 | 3 | Alto |
+| F11 | 7 | 3 | Médio |
+| F12 | 7 | 3 | Médio |
+| F13 | 3 | 4 | Baixo |
+| F14 | 8 | 2 | Alto |
+| F15 | 8 | 3 | Alto |
 
-<pre><code></code></pre></body></html><!--EndFragment-->
-</body>
-</html>
+---
 
 Link para a página de controle de risco: [Controle de Risco](../Controle-de-Risco)
