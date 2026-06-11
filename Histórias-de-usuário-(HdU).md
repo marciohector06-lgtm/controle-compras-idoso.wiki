@@ -23,7 +23,7 @@
 
 
 
-## 📋 Backlog de Histórias de Usuário
+## Backlog de Histórias de Usuário
 
 | ID     | Título                                | Módulo            | Valor de Negócio                                            | Prioridade (MoSCoW) | Estimativa | Dependências   |
 | ------ | ------------------------------------- | ----------------- | ----------------------------------------------------------- | ------------------- | ---------- | -------------- |
