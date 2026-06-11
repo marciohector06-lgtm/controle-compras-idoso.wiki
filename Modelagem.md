@@ -1,14 +1,14 @@
 ## Partição de Equivalência
 
-- [[PE03 - Login de Usuário]]
-- [[PE04 - Cadastro de Compra]]
+- PE03 — Login de Usuário
+- PE04 — Cadastro de Compra
 
 ## Análise de Valor de Borda
 
-- [[BVA03 - Valor da Compra]]
-- [[BVA04 - Data da Compra]]
+- BVA03 — Valor da Compra
+- BVA04 — Data da Compra
 
 ## Tabela de Decisão
 
-- [[TD03 - Login]]
-- [[TD04 - Cadastro de Compra]]
+- [TD03 — Login de Usuário](https://github.com/marciohector06-lgtm/controle-compras-idoso/wiki/TD03-%E2%80%90-Login)
+- [TD04 — Cadastro de Compra](https://github.com/marciohector06-lgtm/controle-compras-idoso/wiki/TD04-%E2%80%90-Cadastro-de-Compra)
