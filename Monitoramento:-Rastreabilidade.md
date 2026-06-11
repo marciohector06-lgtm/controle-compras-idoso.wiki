@@ -31,7 +31,6 @@
 | R11 | Categoria duplicada bloqueada | US-004 #2 |
 | R12 | Campo nome vazio bloqueado | US-004 #3 |
 
-> Requisitos R06–R09 pertencem a US-002 e US-003, atribuídas a outros membros do grupo.
 
 ## Matriz de Rastreabilidade
 
