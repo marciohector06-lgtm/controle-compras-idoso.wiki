@@ -2,21 +2,30 @@
 
 ## Partição de Equivalência
 
-- [TC-PE-US01](TC-PE-US01)
-- [TC-PE-US04](TC-PE-US04)
-- [PE03 - Login de Usuário](PE03---Login-de-Usuário)
-- [PE04 - Cadastro de Compra](PE04---Cadastro-de-Compra)
+- [TC-PE-US01 — Cadastro de Usuário: Campo E-mail](https://github.com/marciohector06-lgtm/controle-compras-idoso/wiki/TC%E2%80%90PE%E2%80%90US01)
+
+- [TC-PE-US04 — Cadastro de Categoria: Campo Nome](https://github.com/marciohector06-lgtm/controle-compras-idoso/wiki/TC%E2%80%90PE%E2%80%90US04)
+
+- [PE03 - Login de Usuário](https://github.com/marciohector06-lgtm/controle-compras-idoso/wiki/PE03---Login-de-Usu%C3%A1rio)
+
+- [PE04 - Cadastro de Compra](https://github.com/marciohector06-lgtm/controle-compras-idoso/wiki/PE04---Cadastro-de-Compra)
 
 ## Análise de Valor de Borda
 
-- [TC-BVA-US01](TC-BVA-US01)
-- [TC-BVA-02](TC-BVA-02)
-- [BVA03 - Valor da Compra](BVA03---Valor-da-Compra)
-- [BVA04 - Data da Compra](BVA04---Data-da-Compra)
+- [TC-BVA-US01 — Cadastro de Usuário: Nome Completo](https://github.com/marciohector06-lgtm/controle-compras-idoso/wiki/TC%E2%80%90BVA%E2%80%90US01)
+
+- [TC-BVA-02 — Cadastro de Usuário: Comprimento de Senha](https://github.com/marciohector06-lgtm/controle-compras-idoso/wiki/TC%E2%80%90BVA%E2%80%9002)
+
+- [BVA03 - Valor da Compra](https://github.com/marciohector06-lgtm/controle-compras-idoso/wiki/BVA03---Valor-da-Compra)
+
+- [BVA04 - Data da Compra](https://github.com/marciohector06-lgtm/controle-compras-idoso/wiki/BVA04---Data-da-Compra)
 
 ## Tabela de Decisão
 
-- [TC-TD-US01](TC-TD-US01)
-- [TC-TD-US04](TC-TD-US04)
-- [TD03 - Login](TD03---Login)
-- [TD 04 - Cadastro de Compra](TD-04---Cadastro-de-Compra)
+- [TC-TD-US01 — Cadastro de Usuário: Múltiplas Condições](https://github.com/marciohector06-lgtm/controle-compras-idoso/wiki/TC%E2%80%90TD%E2%80%90US01)
+
+- [TC-TD-US04 — Cadastro de Categoria: Perfil e Nome](https://github.com/marciohector06-lgtm/controle-compras-idoso/wiki/TC%E2%80%90TD%E2%80%90US04)
+
+- [TD03 - Login](https://github.com/marciohector06-lgtm/controle-compras-idoso/wiki/TD03---Login)
+
+- [TD 04 - Cadastro de Compra](https://github.com/marciohector06-lgtm/controle-compras-idoso/wiki/TD-04---Cadastro-de-Compra)
