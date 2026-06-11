@@ -26,36 +26,29 @@ Esta página apresenta a análise FMEA (Failure Mode and Effects Analysis) do si
 
 ## Matriz FMEA — Severidade × Ocorrência
 
-```mermaid
-quadrantChart
-    title Matriz de Risco FMEA — Severidade × Ocorrência
-    x-axis "Baixa Ocorrência" --> "Alta Ocorrência"
-    y-axis "Baixa Severidade" --> "Alta Severidade"
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h2>Matriz FMEA — Severidade × Ocorrência</h2>
+Modo de Falha | Severidade | Ocorrência | Nível de Risco
+-- | -- | -- | --
+F01 | 7 | 3 | Médio
+F02 | 9 | 2 | Alto
+F03 | 3 | 4 | Baixo
+F04 | 3 | 4 | Baixo
+F05 | 4 | 3 | Baixo
+F06 | 10 | 2 | Alto
+F07 | 9 | 3 | Alto
+F08 | 6 | 4 | Médio
+F09 | 4 | 4 | Médio
+F10 | 8 | 3 | Alto
+F11 | 7 | 3 | Médio
+F12 | 7 | 3 | Médio
+F13 | 3 | 4 | Baixo
+F14 | 8 | 2 | Alto
+F15 | 8 | 3 | Alto
 
-    quadrant-1 Risco Crítico
-    quadrant-2 Risco Alto
-    quadrant-3 Risco Baixo
-    quadrant-4 Risco Moderado
-
-    F01: [0.30, 0.70]
-    F02: [0.20, 0.90]
-    F03: [0.40, 0.30]
-    F04: [0.40, 0.30]
-    F05: [0.30, 0.40]
-
-    F06: [0.20, 1.00]
-    F07: [0.30, 0.90]
-    F08: [0.40, 0.60]
-    F09: [0.40, 0.40]
-    F10: [0.30, 0.80]
-
-    F11: [0.30, 0.70]
-    F12: [0.30, 0.70]
-    F13: [0.40, 0.30]
-    F14: [0.20, 0.80]
-    F15: [0.30, 0.80]
-```
-
----
+<pre><code></code></pre></body></html><!--EndFragment-->
+</body>
+</html>
 
 Link para a página de controle de risco: [Controle de Risco](../Controle-de-Risco)
