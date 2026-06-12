@@ -29,3 +29,10 @@
 - [TD03 - Login](https://github.com/marciohector06-lgtm/controle-compras-idoso/wiki/TD03-%E2%80%90-Login)
 
 - [TD04 - Cadastro de Compra](https://github.com/marciohector06-lgtm/controle-compras-idoso/wiki/TD-04-%E2%80%90-Cadastro-de-Compra)
+
+## Teste de API (Postman)
+
+- [US01 — Implementação no Postman](https://github.com/marciohector06-lgtm/controle-compras-idoso/wiki/US01-Implementacao-Postman)
+- [US01 — Relatório de Teste de API](https://github.com/marciohector06-lgtm/controle-compras-idoso/wiki/US01-Relatorio-Teste-API)
+- [US04 — Documentação do Endpoint](https://github.com/marciohector06-lgtm/controle-compras-idoso/wiki/US04-Documentacao-Endpoint)
+- [US04 — Relatório de Teste de API](https://github.com/marciohector06-lgtm/controle-compras-idoso/wiki/US04-Relatorio-Teste-API)
