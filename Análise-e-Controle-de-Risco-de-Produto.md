@@ -4,6 +4,8 @@
 
 Esta página apresenta a análise FMEA (Failure Mode and Effects Analysis) do sistema Controle de Compras para Idosos. O objetivo é identificar modos de falha do produto, seus possíveis efeitos, causas, criticidade e ações de controle baseadas em testes.
 
+Link para a página contendo todas as TFs: https://github.com/marciohector06-lgtm/controle-compras-idoso/wiki/Controle-de-Risco
+
 ## Tabela FMEA
 
 | ID | Função | Modo de Falha | Efeito | Causa | S | O | D | RPN | Ação |
