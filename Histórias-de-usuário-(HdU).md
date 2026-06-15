@@ -18,7 +18,22 @@
 
 > Como **Maria (familiar cuidadora)**, quero **cadastrar minha conta informando nome completo, e-mail e senha**, para que eu possa **acessar a plataforma e gerenciar as necessidades do meu pai com segurança**.
 > — US-001
+### Sr. Antônio — Idoso Assistido (persona secundária)
 
+| Atributo | Detalhe |
+|----------|---------|
+| **Idade** | 78 anos |
+| **Situação** | Mora sozinho; recebe visitas dos filhos; toma remédios contínuos |
+| **Relação com o sistema** | Indireta — é cadastrado como "idoso assistido"; não usa o app, é o beneficiário das listas gerenciadas pela família |
+| **Objetivos** | Ter mercado e remédios sempre em dia sem depender da memória dos filhos |
+| **Frustrações** | Ficar sem um remédio porque ninguém anotou; receber compras erradas ou duplicadas |
+
+### HU vinculada à persona
+
+> Como **família do Sr. Antônio (idoso assistido)**, queremos **registrar e acompanhar os itens que ele precisa**, para que **nenhuma necessidade dele seja esquecida**.
+> — US-005
+
+---
 ---
 
 
