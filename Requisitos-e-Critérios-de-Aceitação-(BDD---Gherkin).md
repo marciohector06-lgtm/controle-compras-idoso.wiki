@@ -3,6 +3,22 @@
 Os cenários abaixo descrevem os critérios de aceitação de cada User Story utilizando a linguagem **Gherkin** (formato BDD). Cada cenário representa um comportamento esperado do sistema e serve de base para a automação de testes.
 
 > **Convenção:** `Dado que` = contexto inicial · `Quando` = ação do usuário · `Então` = resultado esperado.
+---
+
+## Requisitos Funcionais
+
+Declaração dos requisitos no formato "o sistema deve / não deve". Cada requisito é validado pelos cenários Gherkin (critérios de aceitação) das seções seguintes.
+
+| ID    | Requisito Funcional |
+|-------|---------------------|
+| RF-01 | O sistema deve permitir o cadastro de conta com nome completo, e-mail e senha. |
+| RF-02 | O sistema deve exigir nome e sobrenome; **não deve** aceitar nome com uma única palavra. |
+| RF-03 | O sistema deve validar o formato do e-mail e **não deve** aceitar e-mail mal formado. |
+| RF-04 | O sistema **não deve** permitir o cadastro de e-mail já existente. |
+| RF-05 | O sistema deve autenticar por e-mail e senha e **não deve** revelar qual campo está incorreto. |
+| RF-06 | O sistema deve exigir confirmação de senha antes de excluir a conta e **não deve** excluir sem a senha correta. |
+| RF-07 | O sistema deve exibir aviso de irreversibilidade antes de excluir a conta. |
+| RF-08 | O sistema deve mover itens marcados como comprados para o histórico, retirando-os da lista de pendentes. |
 
 ---
 
